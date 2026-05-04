@@ -1,0 +1,355 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .page-wrapper {
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .main-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 24px rgba(79, 70, 229, 0.10);
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a202c;
+            border-left: 5px solid #4f46e5;
+            padding-left: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Add Button ── */
+        .btn-add-student {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1.3rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            margin-bottom: 1.25rem;
+        }
+        .btn-add-student:hover { opacity: 0.9; color: #fff; }
+        .btn-add-student:active { transform: scale(0.97); }
+
+        /* ── Table ── */
+        .student-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            font-size: 0.92rem;
+        }
+
+        .student-table thead th {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.9rem 1rem;
+            border: none;
+        }
+
+        .student-table tbody tr {
+            transition: background 0.15s;
+        }
+        .student-table tbody tr:hover td {
+            background: #f5f3ff;
+        }
+        .student-table tbody td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #ede9fe;
+            color: #374151;
+            vertical-align: middle;
+        }
+        .student-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── Action Buttons ── */
+        .btn-edit {
+            background: #f59e0b;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 4px;
+            transition: background 0.15s;
+        }
+        .btn-edit:hover { background: #d97706; color: #fff; }
+
+        .btn-delete {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-delete:hover { background: #dc2626; color: #fff; }
+
+        /* ── Modal ── */
+        .modal-content {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 12px 48px rgba(79, 70, 229, 0.18);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: #fff;
+            padding: 1.1rem 1.5rem;
+            border-bottom: none;
+        }
+
+        .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.01em;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) brightness(2);
+            opacity: 0.85;
+        }
+        .modal-header .btn-close:hover { opacity: 1; }
+
+        .modal-body {
+            padding: 1.5rem 1.5rem 0.5rem;
+            background: #fafafa;
+        }
+
+        .modal-body label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .modal-body .form-control {
+            border-radius: 8px;
+            border: 1.5px solid #e0d7ff;
+            font-size: 0.93rem;
+            padding: 0.5rem 0.85rem;
+            background: #fff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .modal-body .form-control:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13);
+            outline: none;
+        }
+
+        .modal-footer {
+            background: #fafafa;
+            border-top: 1px solid #ede9fe;
+            padding: 0.9rem 1.5rem 1.2rem;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1.5px solid #d1d5db;
+            color: #6b7280;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+        }
+        .btn-cancel:hover { background: #f3f4f6; color: #374151; }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.45rem 1.2rem;
+            transition: opacity 0.2s;
+        }
+        .btn-submit:hover { opacity: 0.88; color: #fff; }
+
+        /* ── Empty state ── */
+        .empty-row td {
+            color: #a0aec0;
+            font-style: italic;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* ── Alert ── */
+        .alert-danger {
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+<div class="main-card">
+    <h2 class="page-title">Manage Students</h2>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <button class="btn-add-student" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+        + Add New Student
+    </button>
+
+    <table class="student-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Class</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if allstudents %}
+            {% for student in allstudents %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.roll_no }}</td>
+                <td>{{ student.student_class }}</td>
+                <td>{{ student.contact }}</td>
+                <td>{{ student.email }}</td>
+                <td>
+                    <button class="btn-edit" data-bs-toggle="modal" data-bs-target="#editStudentModal{{ student.id }}">Edit</button>
+                    <a href="{% url 'delete_student' student.id %}" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+
+            <!-- Edit Modal -->
+            <div class="modal fade" id="editStudentModal{{ student.id }}" tabindex="-1">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                  <form method="POST" action="{% url 'update_student' student.id %}">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                      <h5 class="modal-title">✏️ Edit Student</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label>Name</label>
+                            <input type="text" class="form-control" name="name" value="{{ student.name }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Roll No</label>
+                            <input type="text" class="form-control" name="roll_no" value="{{ student.roll_no }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Class</label>
+                            <input type="text" class="form-control" name="student_class" value="{{ student.student_class }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Contact</label>
+                            <input type="text" class="form-control" name="contact" value="{{ student.contact }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" class="form-control" name="email" value="{{ student.email }}" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
+                      <button type="submit" class="btn btn-submit">Update Student</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            {% endfor %}
+        {% else %}
+            <tr class="empty-row"><td colspan="6">No students found</td></tr>
+        {% endif %}
+        </tbody>
+    </table>
+</div>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="POST" action="{% url 'add_student' %}">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title">🎓 Add New Student</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label>Roll No</label>
+                <input type="text" class="form-control" name="roll_no" required>
+            </div>
+            <div class="mb-3">
+                <label>Class</label>
+                <input type="text" class="form-control" name="student_class" required>
+            </div>
+            <div class="mb-3">
+                <label>Contact</label>
+                <input type="text" class="form-control" name="contact" required>
+            </div>
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-submit">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

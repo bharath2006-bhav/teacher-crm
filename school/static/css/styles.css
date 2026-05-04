@@ -1,0 +1,360 @@
+/* ================================================
+   SHARED STYLES — teacher.html, student.html, home.html
+   ================================================ */
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #f0f4f8;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #1a202c;
+    min-height: 100vh;
+}
+
+/* ================================================
+   NAVBAR
+   ================================================ */
+.navbar-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    padding: 0 2rem;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.nav-brand .nav-icon {
+    font-size: 1.4rem;
+}
+
+.nav-brand h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    text-transform: capitalize;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-menu a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+}
+.nav-menu a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================================================
+   PAGE LAYOUT
+   ================================================ */
+.page-wrapper {
+    padding: 2rem 1rem;
+    min-height: calc(100vh - 64px);
+}
+
+.main-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 24px rgba(79, 70, 229, 0.08);
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #1a202c;
+    border-left: 5px solid #4f46e5;
+    padding-left: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Error ── */
+.alert-danger-box {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* ================================================
+   ADD BUTTON
+   ================================================ */
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1.3rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+}
+.btn-add i { font-size: 1rem; }
+.btn-add:hover { opacity: 0.88; color: #fff; text-decoration: none; }
+.btn-add:active { transform: scale(0.97); }
+
+/* ================================================
+   TABLE
+   ================================================ */
+.main-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    font-size: 0.92rem;
+}
+
+.main-table thead th {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.9rem 1rem;
+    border: none;
+}
+
+.main-table tbody tr { transition: background 0.15s; }
+.main-table tbody tr:hover td { background: #f5f3ff; }
+
+.main-table tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #ede9fe;
+    color: #374151;
+    vertical-align: middle;
+}
+.main-table tbody tr:last-child td { border-bottom: none; }
+
+.teacher-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0d7ff;
+}
+
+.no-img { color: #d1d5db; }
+
+.empty-row {
+    color: #a0aec0;
+    font-style: italic;
+    text-align: center;
+    padding: 2rem 0 !important;
+}
+
+/* ── Action buttons ── */
+.action-btns { display: flex; gap: 6px; align-items: center; }
+
+.btn-edit {
+    background: #f59e0b;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.28rem 0.6rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.15s;
+}
+.btn-edit i { font-size: 1rem; }
+.btn-edit:hover { background: #d97706; }
+
+.btn-delete {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.28rem 0.6rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.15s;
+}
+.btn-delete i { font-size: 1rem; }
+.btn-delete:hover { background: #dc2626; }
+
+/* ================================================
+   MODAL
+   ================================================ */
+.modal-content-box {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(79, 70, 229, 0.18);
+    border: none;
+}
+
+.modal-hdr {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    color: #fff;
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-hdr h5 {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0;
+    color: #fff;
+}
+
+.modal-hdr-danger {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.15s;
+}
+.modal-close:hover { color: #fff; }
+
+.modal-bdy {
+    padding: 1.4rem 1.5rem 0.6rem;
+    background: #fafafa;
+}
+
+.field-group {
+    margin-bottom: 1rem;
+}
+
+.field-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.field-input {
+    width: 100%;
+    border-radius: 8px;
+    border: 1.5px solid #e0d7ff;
+    font-size: 0.93rem;
+    padding: 0.5rem 0.85rem;
+    background: #fff;
+    color: #1a202c;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.13);
+}
+
+.modal-ftr {
+    background: #fafafa;
+    border-top: 1px solid #ede9fe;
+    padding: 0.9rem 1.5rem 1.1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1.5px solid #d1d5db;
+    color: #6b7280;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.btn-cancel:hover { background: #f3f4f6; color: #374151; }
+
+.btn-submit {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.45rem 1.2rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.btn-submit:hover { opacity: 0.88; }
+
+.btn-danger-confirm {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.45rem 1.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+    display: inline-block;
+}
+.btn-danger-confirm:hover { background: #dc2626; color: #fff; text-decoration: none; }

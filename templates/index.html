@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Teachers CRUD</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body>
+
+{% include "home.html" %}
+
+<div class="container">
+    <div class="table-wrapper">
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="table-title">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2>Manage <b>Teachers</b></h2>
+                </div>
+                <div class="col-sm-6">
+                    <a href="#addEmployeeModal" class="btn btn-success" data-toggle="modal">
+                        <i class="material-icons">&#xE147;</i> <span>Add Teacher</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in allteachers %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.subject }}</td>
+                    <td>{{ i.contact }}</td>
+                    <td>{{ i.email }}</td>
+
+                    <td>
+                        {% if i.image %}
+                        <img src="{{ i.image.url }}" width="50" height="50">
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <!-- EDIT -->
+                        <a href="#editModal-{{ i.id }}" class="edit" data-toggle="modal">
+                            <i class="material-icons">&#xE254;</i>
+                        </a>
+
+                        <!-- DELETE -->
+                        <a href="#deleteModal-{{ i.id }}" class="delete" data-toggle="modal">
+                            <i class="material-icons">&#xE872;</i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ================= ADD MODAL ================= -->
+<div id="addEmployeeModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form action="{% url 'add_teacher' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Teacher</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input name="name" class="form-control" placeholder="Name" required><br>
+                    <input name="subject" class="form-control" placeholder="Subject" required><br>
+                    <input name="contact" class="form-control" placeholder="Contact" required><br>
+                    <input name="email" type="email" class="form-control" placeholder="Email" required><br>
+                    <input name="image" type="file" class="form-control">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Add</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= EDIT MODALS ================= -->
+{% for i in allteachers %}
+<div id="editModal-{{ i.id }}" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form action="{% url 'update_teacher' i.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="modal-header">
+                    <h4>Edit Teacher</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <input name="name" value="{{ i.name }}" class="form-control"><br>
+                    <input name="subject" value="{{ i.subject }}" class="form-control"><br>
+                    <input name="contact" value="{{ i.contact }}" class="form-control"><br>
+                    <input name="email" value="{{ i.email }}" class="form-control"><br>
+                    <input name="image" type="file" class="form-control">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">Update</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- ================= DELETE MODALS ================= -->
+{% for i in allteachers %}
+<div id="deleteModal-{{ i.id }}" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h4>Delete Teacher</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <p>Are you sure you want to delete this teacher?</p>
+            </div>
+
+            <div class="modal-footer">
+                <a href="{% url 'delete_teacher' i.id %}" class="btn btn-danger">Delete</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+</body>
+</html>

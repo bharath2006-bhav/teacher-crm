@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Principal Dashboard</title>
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/principal.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-school me-2"></i>Principal Dashboard
+            </span>
+            <span class="text-white">Welcome, Principal</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid main-container">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="page-title mb-2">School Overview</h2>
+                <p class="text-muted">Monitor school statistics at a glance</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards Row -->
+        <div class="row g-4 mb-5">
+            <!-- Total Teachers Card -->
+            <div class="col-lg-6 col-md-6">
+                <div class="card stat-card teachers-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title">Total Teachers</h5>
+                                <p class="card-subtitle">Active Faculty Members</p>
+                            </div>
+                            <div class="stat-icon teachers-icon">
+                                <i class="fas fa-chalkboard-user"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">{{ total_teachers }}</div>
+                        <div class="progress mt-3" role="progressbar">
+                            <div class="progress-bar bg-primary" style="width: 75%"></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">75% of capacity</small>
+                        <button class="btn btn-sm btn-outline-primary mt-3" data-bs-toggle="modal" data-bs-target="#teachersModal">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Students Card -->
+            <div class="col-lg-6 col-md-6">
+                <div class="card stat-card students-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title">Total Students</h5>
+                                <p class="card-subtitle">Enrolled Students</p>
+                            </div>
+                            <div class="stat-icon students-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">{{ total_students }}</div>
+                        <div class="progress mt-3" role="progressbar">
+                            <div class="progress-bar bg-success" style="width: 85%"></div>
+                        </div>
+                        <small class="text-muted d-block mt-2">85% of capacity</small>
+                        <button class="btn btn-sm btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#studentsModal">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities Card -->
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card detail-card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activities</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="activity-list">
+                            <li><span class="badge bg-primary">New</span> 5 new students enrolled</li>
+                            <li><span class="badge bg-success">Update</span> Exam schedule published</li>
+                            <li><span class="badge bg-warning">Alert</span> 3 teachers on leave today</li>
+                            <li><span class="badge bg-info">Event</span> Parent-teacher meeting scheduled</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teachers Modal -->
+    <div class="modal fade" id="teachersModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-chalkboard-user me-2"></i>Teachers Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for teacher in teachers %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ teacher.name }}</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No teachers found</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Modal -->
+    <div class="modal fade" id="studentsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-graduation-cap me-2"></i>Students Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ student.name }}</td>
+                                    <td><span class="badge bg-success">Enrolled</span></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No students found</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
